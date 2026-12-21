@@ -1,6 +1,7 @@
 import express from 'express';
 import axios from 'axios';
 import cors from 'cors';
+import compression from 'compression';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -22,6 +23,7 @@ app.use(cors({
     credentials: true
 }));
 
+app.use(compression());
 app.use(express.json());
 
 // Check if GITHUB_TOKEN is available, print a warning if missing instead of exiting
